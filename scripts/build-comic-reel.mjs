@@ -180,7 +180,7 @@ const pans = ["left", "right", "center", "left", "right", "center", "left"];
 try {
   for (let i = 0; i < reel.scenes.length; i++) {
     const s = reel.scenes[i];
-    const img = path.join(root, "public", s.image.replace(/^\//, ""));
+    const img = path.join(root, "art", s.image.replace(/^\//, ""));
     const audio = path.join(tmp, `a${i}.mp3`);
     const clip = path.join(tmp, `c${i}.mp4`);
     process.stdout.write(`scene ${i + 1}/${reel.scenes.length}\n`);

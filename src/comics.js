@@ -9,13 +9,6 @@ import { solarGoat } from "./books/solar-goat.js";
 import { tiffinMap } from "./books/tiffin-map.js";
 import { netOfLights } from "./books/net-of-lights.js";
 
-export const studio = {
-  name: "Katha Studio",
-  tagline: "Original Indian comics that move.",
-  blurb:
-    "Ten original graphic books — twenty-two pages each — from Kerala rain to Ladakh sun. Read them animated, watch a short motion trailer, or take the PDF home.",
-};
-
 export const characters = [
   {
     id: "meera",

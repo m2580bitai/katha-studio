@@ -70,7 +70,7 @@ She had been sixteen when he said it, the night men in white shirts took his sho
 
 Anika photographed page three with her phone—against protocol—and slid the original back into the twine. She would not copy page three tonight. She needed a witness who still believed in paper.
 
-Inspector Ganesh Kumar owed her one favour and several apologies. They had met during a protest archive project when he confiscated her files and returned them with tea stains and a note: Call if history tries to kill you.
+Sub-Inspector Ganesh Kumar owed her one favour and several apologies. They had met during a protest archive project when he confiscated her files and returned them with tea stains and a note: Call if history tries to kill you.
 
 She called at one twenty-two.
 
@@ -333,7 +333,7 @@ Then Ganesh’s phone vibrated with a message from an unknown number: Page fifte
 
 Anika’s world narrowed to the word pays.
 
-Page fifteen’s name: Priya Varghese.
+Page fifteen’s name: Anika Varghese.
 
 Her own name—not her mother’s, hers.
 
@@ -362,7 +362,7 @@ Anika’s phone rang. Unknown number again. This time, voice—male, educated, a
 
 “Who are you?”
 
-“The man who kept the ledger alive when everyone wanted it dead. I am also the man who added your name to page fifteen in ninety-one because your father asked me to protect you the only way he knew.”
+“The man who kept the ledger alive when everyone wanted it dead. I am also the man who added your name to page fifteen in ninety-seven, the week you were born, because your father asked me to protect you the only way he knew.”
 
 “By making me a target?”
 

@@ -1,19 +1,13 @@
 import { chapters } from "./chapters.js";
 
+// Reused comic art: only the night, rain and Chennai coast pictures suit this thriller.
 const art = [
-  "/images/cover-night-mail.png",
   "/images/panel-tara-1.png",
-  "/images/panel-vikram-1.png",
-  "/images/panel-vikram-2.png",
-  "/images/panel-priya-3.png",
-  "/images/panel-chotu-2.png",
   "/images/panel-bommi-1.png",
-  "/images/panel-meera-3.png",
-  "/images/panel-leela-2.png",
-  "/images/panel-raja-4.png",
-  "/images/panel-sana-2.png",
-  "/images/panel-tara-4.png",
+  "/images/panel-tara-3.png",
+  "/images/panel-priya-4.png",
   "/images/cover-net-of-lights.png",
+  "/images/panel-tara-4.png",
 ];
 
 function splitParagraphs(text) {

@@ -6,3 +6,4 @@ dist
 .venv
 youtube-client.json
 youtube-token.json
+.cache

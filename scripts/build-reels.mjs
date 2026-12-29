@@ -345,7 +345,7 @@ async function buildReel(reel) {
   try {
     for (let i = 0; i < reel.beats.length; i++) {
       const b = reel.beats[i];
-      const img = path.join(root, "public", b.image.replace(/^\//, ""));
+      const img = path.join(root, "art", b.image.replace(/^\//, ""));
       const audio = path.join(tmp, `a${i}.mp3`);
       const clip = path.join(tmp, `c${i}.mp4`);
       const spoken = b.narration || b.line;
@@ -367,7 +367,7 @@ async function buildReel(reel) {
     }
 
     const endClip = path.join(tmp, "end.mp4");
-    const cover = path.join(root, "public", reel.beats[0].image.replace(/^\//, ""));
+    const cover = path.join(root, "art", reel.beats[0].image.replace(/^\//, ""));
     await makeEndCard({ imagePath: cover, endText: reel.end, title: reel.title, dest: endClip });
     clips.push(endClip);
 

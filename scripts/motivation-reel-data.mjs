@@ -2,7 +2,7 @@
 export const motivationReel = {
   id: "reel-tu-late-nahi",
   title: "Tu Late Nahi Hai",
-  hook: "Jab sab kehte the time khatam…",
+  hook: "Jab sab kehte the time khatam...",
   end: "Apni race chalao. Tu late nahi hai.",
   caption:
     "Tu late nahi hai — jab sab ruk jaate hain, tu ek kadam aur. #Motivation #HindiReels #KathaStudio",

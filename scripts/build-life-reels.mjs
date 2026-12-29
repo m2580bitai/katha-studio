@@ -33,7 +33,7 @@ function voiceFor(speaker) {
 function castImage(speaker, override) {
   if (override) return override;
   const rel = SPEAKER_CAST[speaker];
-  return rel ? path.join(root, "public", rel.replace(/^\//, "")) : null;
+  return rel ? path.join(root, "art", rel.replace(/^\//, "")) : null;
 }
 
 function displaySpeaker(speaker) {
@@ -470,8 +470,8 @@ async function buildReel(reel) {
     for (let i = 0; i < storyClips.length; i++) {
       const b = storyClips[i];
       const scene = b.scene || b.image;
-      const img = path.join(root, "public", scene.replace(/^\//, ""));
-      const char = castImage(b.speaker, b.character ? path.join(root, "public", b.character.replace(/^\//, "")) : null);
+      const img = path.join(root, "art", scene.replace(/^\//, ""));
+      const char = castImage(b.speaker, b.character ? path.join(root, "art", b.character.replace(/^\//, "")) : null);
       const audio = path.join(tmp, `a${i}.mp3`);
       const clip = path.join(tmp, `c${i}.mp4`);
       const spoken = b.text || b.narration;
@@ -497,7 +497,7 @@ async function buildReel(reel) {
     const endClip = path.join(tmp, "end.mp4");
     const first = storyClips[0];
     const coverScene = first.scene || first.image;
-    const cover = path.join(root, "public", coverScene.replace(/^\//, ""));
+    const cover = path.join(root, "art", coverScene.replace(/^\//, ""));
     const coverChar = castImage(first.speaker, null);
     await makeEndCard({
       imagePath: cover,

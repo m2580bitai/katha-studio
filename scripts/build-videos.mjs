@@ -104,8 +104,8 @@ async function makeClip({ image, audio, caption, speaker, balloon, title, pageLa
   const capFile = dest + ".cap.txt";
   const balloonFile = dest + ".bal.txt";
   const titleFile = dest + ".title.txt";
-  fs.writeFileSync(capFile, wrap(caption));
-  fs.writeFileSync(balloonFile, wrap(`${speaker}: ${balloon}`, 42));
+  fs.writeFileSync(capFile, wrap(caption, 104));
+  fs.writeFileSync(balloonFile, wrap(`${speaker}: ${balloon}`, 92));
   fs.writeFileSync(titleFile, title);
   const vf = [
     `scale=1600:900:force_original_aspect_ratio=increase,crop=1600:900,zoompan=z=${zoom}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1280x720:fps=25`,
@@ -212,7 +212,7 @@ async function buildComic(comic) {
     const titleClip = path.join(tmp, "c00.mp4");
     process.stdout.write(`  ${comic.id} title\n`);
     await makeClip({
-      image: path.join(root, "public", comic.cover.replace(/^\//, "")),
+      image: path.join(root, "art", comic.cover.replace(/^\//, "")),
       audio: titleAudio,
       caption: comic.logline,
       speaker: "Katha Studio",
@@ -231,7 +231,7 @@ async function buildComic(comic) {
       process.stdout.write(`  ${comic.id} page ${i + 1}/${comic.pages.length}\n`);
       await ttsToMp3(spokenText(page.speaker, page.caption, page.balloon), voiceFor(page.speaker), audio);
       await makeClip({
-        image: path.join(root, "public", page.image.replace(/^\//, "")),
+        image: path.join(root, "art", page.image.replace(/^\//, "")),
         audio,
         caption: page.caption,
         speaker: page.speaker,

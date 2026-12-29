@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+
+// Run `npm run images` first: it makes the JPEGs these PDFs use.
 import { jsPDF } from "jspdf";
 import { nightLedger } from "../src/books/night-ledger/index.js";
 
@@ -14,14 +16,25 @@ const h = 297;
 const margin = 14;
 const cache = new Map();
 
-function dataUrl(rel) {
-  const file = path.join(root, "public", rel.replace(/^\//, ""));
+function loadImage(rel) {
+  const file = path.join(root, ".cache/pdf-art", `${path.basename(rel, ".png")}.jpg`);
   if (!fs.existsSync(file)) return null;
   if (!cache.has(file)) {
-    const buf = fs.readFileSync(file);
-    cache.set(file, `data:image/png;base64,${buf.toString("base64")}`);
+    const jpg = fs.readFileSync(file);
+    const data = `data:image/jpeg;base64,${jpg.toString("base64")}`;
+    cache.set(file, { data, ...new jsPDF().getImageProperties(data) });
   }
   return cache.get(file);
+}
+
+/** Fit a picture inside a box without stretching it, on a dark mat. */
+function fitImage(pdf, { data, width, height }, x, y, boxW, boxH, alias) {
+  const scale = Math.min(boxW / width, boxH / height);
+  const w = width * scale;
+  const h = height * scale;
+  pdf.setFillColor(26, 18, 8);
+  pdf.rect(x, y, boxW, boxH, "F");
+  pdf.addImage(data, "JPEG", x + (boxW - w) / 2, y + (boxH - h) / 2, w, h, alias, "FAST");
 }
 
 const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
@@ -42,12 +55,12 @@ for (let i = 0; i < pages.length; i++) {
   pdf.text(book.title, margin, 16);
   pdf.setTextColor(26, 18, 8);
 
-  const img = dataUrl(pg.image);
+  const img = loadImage(pg.image);
   if (img) {
     pdf.setDrawColor(26, 18, 8);
     pdf.setLineWidth(1.2);
     pdf.rect(margin, 26, w - margin * 2, 120);
-    pdf.addImage(img, "PNG", margin + 2, 28, w - margin * 2 - 4, 116, undefined, "FAST");
+    fitImage(pdf, img, margin + 2, 28, w - margin * 2 - 4, 116, pg.image);
   }
 
   pdf.setFont("helvetica", "bold");

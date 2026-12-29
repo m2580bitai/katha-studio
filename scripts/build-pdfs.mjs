@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+
+// Run `npm run images` first: it makes the JPEGs these PDFs use.
 import { jsPDF } from "jspdf";
 import { comics } from "../src/comics.js";
 
@@ -8,13 +10,24 @@ const outDir = path.join(root, "public", "pdfs");
 fs.mkdirSync(outDir, { recursive: true });
 const cache = new Map();
 
-function dataUrl(rel) {
-  const file = path.join(root, "public", rel.replace(/^\//, ""));
+function loadImage(rel) {
+  const file = path.join(root, ".cache/pdf-art", `${path.basename(rel, ".png")}.jpg`);
   if (!cache.has(file)) {
-    const buf = fs.readFileSync(file);
-    cache.set(file, `data:image/png;base64,${buf.toString("base64")}`);
+    const jpg = fs.readFileSync(file);
+    const data = `data:image/jpeg;base64,${jpg.toString("base64")}`;
+    cache.set(file, { data, ...new jsPDF().getImageProperties(data) });
   }
   return cache.get(file);
+}
+
+/** Fit a picture inside a box without stretching it, on a dark mat. */
+function fitImage(pdf, { data, width, height }, x, y, boxW, boxH, alias) {
+  const scale = Math.min(boxW / width, boxH / height);
+  const w = width * scale;
+  const h = height * scale;
+  pdf.setFillColor(26, 18, 8);
+  pdf.rect(x, y, boxW, boxH, "F");
+  pdf.addImage(data, "JPEG", x + (boxW - w) / 2, y + (boxH - h) / 2, w, h, alias, "FAST");
 }
 
 function filename(title) {
@@ -42,7 +55,7 @@ for (const comic of comics) {
   pdf.text(`${comic.issue}  ·  ${comic.genre}  ·  ${comic.place}`, 16, 88);
   pdf.text(`Lead: ${comic.hero}  ·  ${comic.pages.length} pages`, 16, 96);
   pdf.text("Original Indian graphic book  ·  For personal reading", 16, 270);
-  pdf.addImage(dataUrl(comic.cover), "PNG", 48, 108, 114, 152, comic.cover, "FAST");
+  fitImage(pdf, loadImage(comic.cover), 48, 108, 114, 152, comic.cover);
 
   for (let i = 0; i < comic.pages.length; i++) {
     const page = comic.pages[i];
@@ -58,16 +71,16 @@ for (const comic of comics) {
     pdf.text(`${comic.title}  ·  ${comic.issue}`, 14, 17);
     pdf.setFontSize(10);
     pdf.text(`Page ${i + 1} of ${comic.pages.length}`, 14, 23);
-    pdf.addImage(dataUrl(page.image), "PNG", 14, 26, 182, 88, page.image, "FAST");
+    fitImage(pdf, loadImage(page.image), 14, 26, 182, 120, page.image);
 
     pdf.setFont("times", "italic");
     pdf.setFontSize(11);
-    pdf.text(pdf.splitTextToSize(page.caption, 178), 16, 122);
+    pdf.text(pdf.splitTextToSize(page.caption, 178), 16, 154);
 
     pdf.setFont("times", "normal");
     pdf.setFontSize(10);
     const story = pdf.splitTextToSize(page.story || "", 178);
-    pdf.text(story.slice(0, 9), 16, 138);
+    pdf.text(story.slice(0, 6), 16, 168);
 
     pdf.setFillColor(255, 253, 246);
     pdf.roundedRect(16, 198, 178, 48, 4, 4, "FD");

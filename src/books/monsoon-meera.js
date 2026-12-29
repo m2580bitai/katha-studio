@@ -21,7 +21,7 @@ export const monsoonMeera = {
   logline:
     "When the village well cracks dry, a girl who can hear clouds must walk the old rain-road, bargain with a sulking monsoon, and teach a whole generation the song they forgot.",
   pages: [
-    p(C, "Alappuzha. Forty-one days without a honest drop.", "Narrator", "The well sang once. Now it only coughs dust.", "DRY WIND",
+    p(C, "Alappuzha. Forty-one days without an honest drop.", "Narrator", "The well sang once. Now it only coughs dust.", "DRY WIND",
       "Paddy fields lie like cracked pottery. Coconut palms rattle with a thirst that has begun to sound like argument. In the lane, water is counted in steel tumblers and sideways looks."),
     p(E, "Amma rations tea as if it were medicine, because it nearly is.", "Amma", "If you climb that roof again, the sky will think we are beggars.", "CLINK",
       "Meera’s mother has survived worse summers, but never one that made the temple pond look ashamed. She hides worry in extra pickle and in telling her daughter to stay practical."),
