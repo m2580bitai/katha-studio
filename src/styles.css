@@ -281,3 +281,4 @@ th, td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid v
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.sell-page > .btn + p { margin-top: 16px; }

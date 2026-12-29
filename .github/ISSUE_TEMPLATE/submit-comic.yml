@@ -11,11 +11,11 @@ body:
     validations: { required: true }
   - type: input
     id: author
-    attributes: { label: Creator name, description: The name readers will see. }
+    attributes: { label: "Creator name", description: "The name readers will see." }
     validations: { required: true }
   - type: textarea
     id: about
-    attributes: { label: What is it about?, description: A few sentences for the shop page. }
+    attributes: { label: "What is it about?", description: "A few sentences for the shop page." }
     validations: { required: true }
   - type: input
     id: details
@@ -23,7 +23,7 @@ body:
     validations: { required: true }
   - type: dropdown
     id: age
-    attributes: { label: Age rating, options: [All ages, 13+, 16+, 18+] }
+    attributes: { label: Age rating, options: ["All ages", "13+", "16+", "18+"] }
     validations: { required: true }
   - type: textarea
     id: files
