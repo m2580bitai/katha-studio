@@ -1,5 +1,7 @@
 import { comics } from "./comics.js";
 import { proseBooks } from "./books.js";
+import { creatorComics } from "./creators.js";
+import { asset } from "./lib/html.js";
 import { cloud } from "./lib/market.js";
 
 const GENRE_GROUP = {
@@ -24,12 +26,16 @@ const fromBook = (b) => ({
 
 export const originals = [...comics.map(fromComic), ...proseBooks.map(fromBook)];
 
+const submitted = creatorComics.map((c) => ({
+  ...c, kind: "indie", local: true, price_inr: 0, format: "pdf", samples: [], cover: asset(c.cover), pdf: asset(c.pdf),
+}));
+
 let indieCache = null;
-/** Published books from other creators. Empty until the marketplace is connected. */
+/** Books from other creators: ones added by hand, plus the marketplace when it is on. */
 export async function indies({ fresh = false } = {}) {
-  if (!cloud) return [];
+  if (!cloud) return submitted;
   if (!indieCache || fresh) indieCache = await cloud.published();
-  return indieCache;
+  return [...indieCache, ...submitted];
 }
 
 export function search(items, { q = "", genre = "", language = "", price = "", from = "", sort = "" }) {

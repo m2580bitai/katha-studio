@@ -20,7 +20,7 @@ export async function home() {
         <div class="hero-copy">
           <h1>A comic shop for Indian stories.</h1>
           <p>Read ${originals.length} Katha Studio originals free: a girl who argues with the monsoon, a ghost train in Howrah, an auto that flies over Delhi.</p>
-          <div class="row"><a class="btn btn-main" href="#/shop">Browse the shop</a><a class="btn" href="#/sell">Sell your comic</a></div>
+          <div class="row"><a class="btn btn-main" href="#/shop">Browse the shop</a><a class="btn" href="#/sell">${live ? "Sell" : "Submit"} your comic</a></div>
         </div>
         <div class="fan">${fan.map((p, i) => html`<a href="#/book/${p.id}" style="--i:${i}"><img src="${coverSrc(p, true)}" alt="${p.title}" width="480" height="720" /></a>`)}</div>
       </div></section>
@@ -42,7 +42,7 @@ export async function home() {
         <div class="faces">${characters.slice(0, 7).map((c) => html`<a href="#/characters"><img src="${asset(c.portrait)}" alt="" loading="lazy" width="320" height="320" /><span>${c.name}</span></a>`)}</div></section>
 
       <section class="sell-band"><div class="wrap"><h2>Drawn a comic of your own?</h2>
-        <p>Upload your ebook, add a cover, and set your price in rupees.</p><a class="btn btn-main" href="#/sell">See how selling works</a></div></section>
+        <p>${live ? "Upload your ebook, add a cover, and set your price in rupees." : "Send it to us and we’ll put it in the shop, free for everyone to read."}</p><a class="btn btn-main" href="#/sell">${live ? "See how selling works" : "Submit your comic"}</a></div></section>
     `),
   };
 }
@@ -62,9 +62,9 @@ export async function shop(_id, params) {
         ${f.q ? html`<input type="hidden" name="q" value="${f.q}" />` : ""}
         <label>Genre<select name="genre">${opt("", "All genres", f.genre)}${only("genre", GENRES).map((g) => opt(g, g, f.genre))}</select></label>
         <label>Language<select name="language">${opt("", "All languages", f.language)}${only("language", LANGUAGES).map((l) => opt(l, l, f.language))}</select></label>
-        <label>Price<select name="price">${opt("", "Any price", f.price)}${opt("free", "Free", f.price)}${opt("paid", "Paid", f.price)}</select></label>
+        ${live ? html`<label>Price<select name="price">${opt("", "Any price", f.price)}${opt("free", "Free", f.price)}${opt("paid", "Paid", f.price)}</select></label>` : ""}
         ${live ? html`<label>From<select name="from">${opt("", "Everyone", f.from)}${opt("original", "Katha Studio", f.from)}${opt("indie", "Creators", f.from)}</select></label>` : f.from ? html`<input type="hidden" name="from" value="${f.from}" />` : ""}
-        <label>Sort<select name="sort">${opt("", "Featured", f.sort)}${opt("title", "Title A to Z", f.sort)}${opt("low", "Price: low to high", f.sort)}${opt("high", "Price: high to low", f.sort)}</select></label>
+        <label>Sort<select name="sort">${opt("", "Featured", f.sort)}${opt("title", "Title A to Z", f.sort)}${live ? [opt("low", "Price: low to high", f.sort), opt("high", "Price: high to low", f.sort)] : ""}</select></label>
       </form>
       <p class="result-count" role="status">${items.length} ${items.length === 1 ? "book" : "books"}</p>
       ${items.length ? html`<div class="grid">${items.map(card)}</div>`
@@ -81,14 +81,14 @@ export async function shop(_id, params) {
 }
 
 export async function findBook(id) {
-  return originals.find((p) => p.id === id) || (cloud && (await cloud.get(id))) || (await device.get(id).catch(() => null));
+  return originals.find((p) => p.id === id) || (await indies()).find((p) => p.id === id) || (cloud && (await cloud.get(id))) || (await device.get(id).catch(() => null));
 }
 
 export async function book(id) {
   const p = await findBook(id);
   if (!p) return null;
-  const owned = cloud && user() && p.kind === "indie" && !p.device ? (await cloud.purchases()).some((x) => x.id === id) : false;
-  const own = p.kind === "indie" && (p.device || p.owner === user()?.id);
+  const owned = cloud && user() && p.kind === "indie" && !p.device && !p.local ? (await cloud.purchases()).some((x) => x.id === id) : false;
+  const own = p.kind === "indie" && !p.local && (p.device || p.owner === user()?.id);
   const at = progress.get(id);
   const related = [...originals, ...(await indies())].filter((x) => x.id !== id);
   const more = [...related.filter((x) => x.genre === p.genre), ...related.filter((x) => x.genre !== p.genre)].slice(0, 5);
@@ -102,6 +102,8 @@ export async function book(id) {
   if (p.kind === "original") {
     actions = html`<a class="btn btn-main" href="${p.read}${at ? `/${at}` : ""}">${at ? `Continue from page ${at + 1}` : "Read free"}</a>
       ${p.watch ? html`<a class="btn" href="${p.watch}">Watch the video</a>` : ""}<a class="btn" href="${asset(p.pdf)}" download>Download PDF</a>`;
+  } else if (p.local) {
+    actions = html`<a class="btn btn-main" href="${p.pdf}" target="_blank" rel="noopener">Read free</a><a class="btn" href="${p.pdf}" download>Download PDF</a>`;
   } else if (own || owned) {
     actions = html`<button class="btn btn-main" type="button" data-download>Download ${p.format.toUpperCase()}</button>${own ? html`<a class="btn" href="#/sell/edit/${p.id}">Edit listing</a>` : ""}`;
   } else if (p.price_inr === 0) {

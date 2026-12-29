@@ -5,7 +5,7 @@ GitHub Pages only serves files, so accounts, uploads and payments run on two out
 - **Supabase**: accounts, database, private ebook storage and the payment functions
 - **Razorpay**: takes the money
 
-Until both steps below are done, the shop works as normal and `#/sell` lets people prepare a listing in their own browser.
+Until both steps below are done, everything in the shop is free, and `#/sell` sends creators to the link set as `submitUrl` in `src/config.js`.
 
 ## 1. Supabase
 

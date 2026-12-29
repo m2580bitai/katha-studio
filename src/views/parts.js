@@ -32,7 +32,7 @@ export function header(active) {
         ${link("#/shop?from=original", "Originals", "originals")}
         ${link("#/characters", "Characters", "characters")}
         ${link("#/reels", "Reels", "reels")}
-        <a class="nav-sell" href="#/sell" ${active === "sell" ? html`aria-current="page"` : ""}>Sell<span> your comic</span></a>
+        <a class="nav-sell" href="#/sell" ${active === "sell" ? html`aria-current="page"` : ""}>${live ? "Sell" : "Submit"}<span> your comic</span></a>
       </nav>
     </header>`;
 }
@@ -45,9 +45,9 @@ export const footer = () => html`
         <p>Original Indian characters and stories. Not affiliated with any existing comic house.</p>
       </div>
       <nav aria-label="Shop links"><h2>Shop</h2>
-        <a href="#/shop">All comics</a><a href="#/shop?price=free">Free to read</a><a href="#/characters">Characters</a><a href="#/reels">Reels</a></nav>
+        <a href="#/shop">All comics</a>${live ? html`<a href="#/shop?price=free">Free to read</a>` : ""}<a href="#/characters">Characters</a><a href="#/reels">Reels</a></nav>
       <nav aria-label="Creator links"><h2>Creators</h2>
-        <a href="#/sell">Sell your comic</a><a href="#/dashboard">My listings</a><a href="#/seller-rules">Seller rules</a></nav>
+        <a href="#/sell">${live ? "Sell" : "Submit"} your comic</a>${live ? html`<a href="#/dashboard">My listings</a>` : ""}<a href="#/seller-rules">Creator rules</a></nav>
     </div>
   </footer>`;
 

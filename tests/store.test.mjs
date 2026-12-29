@@ -7,6 +7,7 @@ import { checkListing, ebookFormat } from "../src/lib/listing.js";
 import { priceOrder, validPayment, validWebhook } from "../supabase/functions/_shared/razorpay.js";
 import { comics, characters } from "../src/comics.js";
 import { proseBooks } from "../src/books.js";
+import { creatorComics } from "../src/creators.js";
 
 const sign = (secret, text) => createHmac("sha256", secret).update(text).digest("hex");
 const pdf = () => new File(["%PDF-1.7 test"], "a.pdf", { type: "application/pdf" });
@@ -57,6 +58,7 @@ test("every picture, PDF and video the store points to exists", () => {
     ...comics.flatMap((c) => [c.cover, c.cover.replace(".png", "-sm.png"), c.pdf, `videos/${c.id}.mp4`, ...c.pages.map((p) => p.image)]),
     ...proseBooks.flatMap((b) => [b.pdf, ...b.achPages.map((p) => p.image)]),
     ...characters.map((c) => c.portrait),
+    ...creatorComics.flatMap((c) => [c.cover, c.pdf]),
   ];
   assert.deepEqual([...new Set(paths)].filter((p) => !fs.existsSync(pub(p))), []);
 });

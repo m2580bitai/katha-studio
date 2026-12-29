@@ -1,0 +1,40 @@
+name: Submit a comic
+description: Send your comic to Katha Studio. It will be free to read.
+title: "Comic: "
+body:
+  - type: markdown
+    attributes:
+      value: "Everything you send here is public, including your files. Please don't include your phone number or address."
+  - type: input
+    id: title
+    attributes: { label: Title of your comic }
+    validations: { required: true }
+  - type: input
+    id: author
+    attributes: { label: Creator name, description: The name readers will see. }
+    validations: { required: true }
+  - type: textarea
+    id: about
+    attributes: { label: What is it about?, description: A few sentences for the shop page. }
+    validations: { required: true }
+  - type: input
+    id: details
+    attributes: { label: "Genre, language and number of pages", placeholder: "Fantasy, Hindi, 24 pages" }
+    validations: { required: true }
+  - type: dropdown
+    id: age
+    attributes: { label: Age rating, options: [All ages, 13+, 16+, 18+] }
+    validations: { required: true }
+  - type: textarea
+    id: files
+    attributes:
+      label: Your comic (PDF) and cover image
+      description: Drag both files into this box. If the PDF is over 25 MB, paste a Google Drive link that anyone can open.
+    validations: { required: true }
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Permission
+      options:
+        - label: I made this comic or have written permission to share it, and Katha Studio may offer it free on its website.
+          required: true
